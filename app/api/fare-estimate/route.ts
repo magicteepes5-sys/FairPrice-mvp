@@ -1,6 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseClient } from '../../../lib/supabase';
 
+function detectMarrakechTimeBand() {
+  const now = new Date();
+  const hour = Number(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Casablanca',
+      hour: '2-digit',
+      hour12: false,
+    }).format(now)
+  );
+
+  return hour >= 6 && hour < 21 ? 'day' : 'night';
+}
+
 export async function GET(req: NextRequest) {
   const supabase = getSupabaseClient();
   if (!supabase) {
@@ -9,13 +22,16 @@ export async function GET(req: NextRequest) {
 
   const from = req.nextUrl.searchParams.get('from')?.trim();
   const to = req.nextUrl.searchParams.get('to')?.trim();
-  const timeBand = (req.nextUrl.searchParams.get('time_band') || 'day').toLowerCase();
+  const requestedTimeBand = req.nextUrl.searchParams.get('time_band')?.toLowerCase();
+  const timeBand = requestedTimeBand && ['day', 'night'].includes(requestedTimeBand)
+    ? requestedTimeBand
+    : detectMarrakechTimeBand();
 
   if (!from || !to) {
     return NextResponse.json({ ok: false, error: 'missing_params', message: 'from and to are required' }, { status: 400 });
   }
 
-  if (!['day', 'night'].includes(timeBand)) {
+  if (requestedTimeBand && !['day', 'night'].includes(requestedTimeBand)) {
     return NextResponse.json({ ok: false, error: 'invalid_time_band' }, { status: 400 });
   }
 
@@ -54,6 +70,7 @@ export async function GET(req: NextRequest) {
     city: route.city,
     route: { from: route.from_label, to: route.to_label },
     time_band: timeBand,
+    auto_time_band: !requestedTimeBand,
     fare: {
       min: Number(quote.fare_min),
       fair: Number(quote.fare_fair),

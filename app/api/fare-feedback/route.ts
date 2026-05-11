@@ -15,6 +15,19 @@ function verdict(paid: number, fair: number) {
   return 'ok';
 }
 
+function detectMarrakechTimeBand() {
+  const now = new Date();
+  const hour = Number(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Casablanca',
+      hour: '2-digit',
+      hour12: false,
+    }).format(now)
+  );
+
+  return hour >= 6 && hour < 21 ? 'day' : 'night';
+}
+
 export async function POST(req: NextRequest) {
   const supabase = getSupabaseClient();
   if (!supabase) {
@@ -32,7 +45,10 @@ export async function POST(req: NextRequest) {
   const from = body.from?.trim();
   const to = body.to?.trim();
   const paidAmount = Number(body.paid_amount);
-  const timeBand = (body.time_band || 'day').toLowerCase();
+  const requestedTimeBand = body.time_band?.toLowerCase();
+  const timeBand = requestedTimeBand && ['day', 'night'].includes(requestedTimeBand)
+    ? requestedTimeBand
+    : detectMarrakechTimeBand();
   const language = (body.language || 'en').slice(0, 8);
 
   if (!from || !to) {
@@ -43,7 +59,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'invalid_paid_amount' }, { status: 400 });
   }
 
-  if (!['day', 'night'].includes(timeBand)) {
+  if (requestedTimeBand && !['day', 'night'].includes(requestedTimeBand)) {
     return NextResponse.json({ ok: false, error: 'invalid_time_band' }, { status: 400 });
   }
 
