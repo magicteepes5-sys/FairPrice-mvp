@@ -1,0 +1,17 @@
+canonical_key,time_band,fare_min,fare_fair,fare_max,sample_count,confidence,source_type,last_updated
+marrakech-airport-rak__jemaa-el-fna,day,80,110,150,22,medium,seed,2026-05-09T12:00:00Z
+marrakech-airport-rak__jemaa-el-fna,night,100,130,180,14,medium,seed,2026-05-09T12:00:00Z
+marrakech-airport-rak__gueliz,day,70,95,130,18,medium,seed,2026-05-09T12:00:00Z
+marrakech-airport-rak__gueliz,night,90,115,160,11,medium,seed,2026-05-09T12:00:00Z
+marrakech-airport-rak__hivernage,day,75,100,140,13,medium,seed,2026-05-09T12:00:00Z
+marrakech-airport-rak__hivernage,night,95,120,170,9,low,seed,2026-05-09T12:00:00Z
+marrakech-train-station__jemaa-el-fna,day,25,40,60,26,medium,seed,2026-05-09T12:00:00Z
+marrakech-train-station__jemaa-el-fna,night,35,50,75,15,medium,seed,2026-05-09T12:00:00Z
+gueliz__jemaa-el-fna,day,20,35,55,31,high,seed,2026-05-09T12:00:00Z
+gueliz__jemaa-el-fna,night,30,45,65,19,medium,seed,2026-05-09T12:00:00Z
+hivernage__jemaa-el-fna,day,20,35,55,17,medium,seed,2026-05-09T12:00:00Z
+hivernage__jemaa-el-fna,night,30,45,65,10,medium,seed,2026-05-09T12:00:00Z
+medina__majorelle-garden,day,25,40,60,16,medium,seed,2026-05-09T12:00:00Z
+medina__majorelle-garden,night,35,50,75,8,low,seed,2026-05-09T12:00:00Z
+palmeraie__jemaa-el-fna,day,60,85,120,7,low,seed,2026-05-09T12:00:00Z
+palmeraie__jemaa-el-fna,night,80,110,150,6,low,seed,2026-05-09T12:00:00Z

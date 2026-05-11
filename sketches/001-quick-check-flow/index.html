@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairPrice - Quick Check</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:#0b1020;color:#e9eefc}
+    .phone{max-width:390px;margin:24px auto;border:1px solid #2a3358;border-radius:24px;overflow:hidden;background:#111935}
+    .top{padding:18px 16px;background:linear-gradient(140deg,#1b2a59,#101933)}
+    .top h1{margin:0;font-size:20px}.top p{margin:6px 0 0;color:#b9c5f0;font-size:13px}
+    .card{background:#131d3d;border:1px solid #273462;margin:14px;border-radius:14px;padding:12px}
+    label{font-size:12px;color:#a9b6e5;display:block;margin-bottom:6px}
+    select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #30427b;background:#0d1530;color:#eaf0ff}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    button{width:100%;padding:13px;border:0;border-radius:12px;background:#51d0ff;color:#082032;font-weight:700;margin-top:10px}
+    .fare{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .pill{background:#0d1530;border:1px solid #30427b;border-radius:10px;padding:10px;text-align:center}
+    .pill b{display:block;font-size:18px}
+    .ok{margin-top:10px;font-size:13px;color:#97f3be}
+    .small{font-size:12px;color:#9eabd8}
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="top">
+      <h1>FairPrice Marrakech</h1>
+      <p>Check taxi price before you ride</p>
+    </div>
+
+    <div class="card">
+      <label>From</label>
+      <select><option>Marrakech Airport (RAK)</option><option>Gueliz</option></select>
+      <label style="margin-top:10px">To</label>
+      <select><option>Jemaa el-Fna</option><option>Hivernage</option></select>
+      <div class="row" style="margin-top:10px">
+        <div><label>Time</label><select><option>Day</option><option>Night</option></select></div>
+        <div><label>Currency</label><select><option>MAD</option><option>EUR</option></select></div>
+      </div>
+      <button>Check fair price</button>
+    </div>
+
+    <div class="card">
+      <div class="small">Estimated fair range</div>
+      <div class="fare" style="margin-top:8px">
+        <div class="pill"><span class="small">Min</span><b>80</b><span class="small">MAD</span></div>
+        <div class="pill"><span class="small">Fair</span><b>110</b><span class="small">MAD</span></div>
+        <div class="pill"><span class="small">Max</span><b>150</b><span class="small">MAD</span></div>
+      </div>
+      <div class="ok">Good deal if you pay around 110 MAD.</div>
+    </div>
+
+    <div class="card">
+      <label>I paid (optional)</label>
+      <input type="number" value="170"/>
+      <button style="background:#ffc857;margin-top:8px">Submit what I paid</button>
+      <p class="small" style="margin-top:8px">Result: <b style="color:#ff9a9a">Overpriced</b> (55% above fair)</p>
+    </div>
+  </div>
+</body>
+</html>

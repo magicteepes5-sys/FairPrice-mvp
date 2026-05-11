@@ -1,0 +1,51 @@
+city,from_label,to_label,canonical_key
+Marrakech,Marrakech Airport (RAK),Jemaa el-Fna,marrakech-airport-rak__jemaa-el-fna
+Marrakech,Marrakech Airport (RAK),Gueliz,marrakech-airport-rak__gueliz
+Marrakech,Marrakech Airport (RAK),Hivernage,marrakech-airport-rak__hivernage
+Marrakech,Marrakech Airport (RAK),Majorelle Garden,marrakech-airport-rak__majorelle-garden
+Marrakech,Marrakech Airport (RAK),Medina,marrakech-airport-rak__medina
+Marrakech,Marrakech Airport (RAK),Bahia Palace,marrakech-airport-rak__bahia-palace
+Marrakech,Marrakech Airport (RAK),Koutoubia Mosque,marrakech-airport-rak__koutoubia-mosque
+Marrakech,Marrakech Airport (RAK),Marrakech Train Station,marrakech-airport-rak__marrakech-train-station
+Marrakech,Marrakech Airport (RAK),Menara Mall,marrakech-airport-rak__menara-mall
+Marrakech,Marrakech Airport (RAK),Palmeraie,marrakech-airport-rak__palmeraie
+Marrakech,Marrakech Train Station,Jemaa el-Fna,marrakech-train-station__jemaa-el-fna
+Marrakech,Marrakech Train Station,Medina,marrakech-train-station__medina
+Marrakech,Marrakech Train Station,Gueliz,marrakech-train-station__gueliz
+Marrakech,Marrakech Train Station,Hivernage,marrakech-train-station__hivernage
+Marrakech,Marrakech Train Station,Majorelle Garden,marrakech-train-station__majorelle-garden
+Marrakech,Jemaa el-Fna,Majorelle Garden,jemaa-el-fna__majorelle-garden
+Marrakech,Jemaa el-Fna,Bahia Palace,jemaa-el-fna__bahia-palace
+Marrakech,Jemaa el-Fna,Koutoubia Mosque,jemaa-el-fna__koutoubia-mosque
+Marrakech,Jemaa el-Fna,Menara Gardens,jemaa-el-fna__menara-gardens
+Marrakech,Jemaa el-Fna,Palmeraie,jemaa-el-fna__palmeraie
+Marrakech,Jemaa el-Fna,Yves Saint Laurent Museum,jemaa-el-fna__ysl-museum
+Marrakech,Jemaa el-Fna,Marrakech Museum,jemaa-el-fna__marrakech-museum
+Marrakech,Jemaa el-Fna,Saadian Tombs,jemaa-el-fna__saadian-tombs
+Marrakech,Jemaa el-Fna,Le Jardin Secret,jemaa-el-fna__le-jardin-secret
+Marrakech,Jemaa el-Fna,Agdal Gardens,jemaa-el-fna__agdal-gardens
+Marrakech,Gueliz,Majorelle Garden,gueliz__majorelle-garden
+Marrakech,Gueliz,Jemaa el-Fna,gueliz__jemaa-el-fna
+Marrakech,Gueliz,Medina,gueliz__medina
+Marrakech,Gueliz,Hivernage,gueliz__hivernage
+Marrakech,Gueliz,Menara Mall,gueliz__menara-mall
+Marrakech,Hivernage,Jemaa el-Fna,hivernage__jemaa-el-fna
+Marrakech,Hivernage,Medina,hivernage__medina
+Marrakech,Hivernage,Majorelle Garden,hivernage__majorelle-garden
+Marrakech,Hivernage,Menara Gardens,hivernage__menara-gardens
+Marrakech,Medina,Bahia Palace,medina__bahia-palace
+Marrakech,Medina,Saadian Tombs,medina__saadian-tombs
+Marrakech,Medina,Koutoubia Mosque,medina__koutoubia-mosque
+Marrakech,Medina,Majorelle Garden,medina__majorelle-garden
+Marrakech,Medina,Gueliz,medina__gueliz
+Marrakech,Medina,Hivernage,medina__hivernage
+Marrakech,Majorelle Garden,Yves Saint Laurent Museum,majorelle-garden__ysl-museum
+Marrakech,Majorelle Garden,Jemaa el-Fna,majorelle-garden__jemaa-el-fna
+Marrakech,Majorelle Garden,Medina,majorelle-garden__medina
+Marrakech,Palmeraie,Jemaa el-Fna,palmeraie__jemaa-el-fna
+Marrakech,Palmeraie,Gueliz,palmeraie__gueliz
+Marrakech,Menara Mall,Jemaa el-Fna,menara-mall__jemaa-el-fna
+Marrakech,Menara Gardens,Jemaa el-Fna,menara-gardens__jemaa-el-fna
+Marrakech,Ourika Bus Point,Jemaa el-Fna,ourika-bus-point__jemaa-el-fna
+Marrakech,Oasiria Water Park,Jemaa el-Fna,oasiria-water-park__jemaa-el-fna
+Marrakech,Bab Doukkala,Jemaa el-Fna,bab-doukkala__jemaa-el-fna

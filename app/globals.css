@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b1020;
+  color: #e9eefc;
+}
+.fp-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 12px; }
+.fp-phone { width: 100%; max-width: 390px; border: 1px solid #2a3358; border-radius: 24px; overflow: hidden; background: #111935; }
+.fp-top { padding: 18px 16px; background: linear-gradient(140deg, #1b2a59, #101933); }
+.fp-top h1 { margin: 0; font-size: 20px; }
+.fp-top p { margin: 6px 0 0; color: #b9c5f0; font-size: 13px; }
+.fp-card { background: #131d3d; border: 1px solid #273462; margin: 14px; border-radius: 14px; padding: 12px; }
+.fp-card label { font-size: 12px; color: #a9b6e5; display: block; margin-bottom: 6px; }
+.fp-card select, .fp-card input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #30427b; background: #0d1530; color: #eaf0ff; }
+.fp-card button { width: 100%; padding: 13px; border: 0; border-radius: 12px; background: #51d0ff; color: #082032; font-weight: 700; margin-top: 10px; }
+.fp-sub { font-size: 12px; color: #9eabd8; }
+.fp-fare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.fp-pill { background: #0d1530; border: 1px solid #30427b; border-radius: 10px; padding: 10px; text-align: center; }
+.fp-pill span, .fp-pill small { display: block; font-size: 12px; color: #9eabd8; }
+.fp-pill b { display: block; font-size: 18px; color: #fff; }
+.fp-ok { margin-top: 10px; font-size: 13px; color: #97f3be; }
+.fp-small { margin-top: 8px; font-size: 12px; color: #c6d0f0; }
