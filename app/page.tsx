@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 
 type RouteItem = {
@@ -17,12 +18,33 @@ type FareResponse = {
 
 type Lang = "en" | "fr" | "ar";
 type Band = "auto" | "day" | "night";
+type Poi = { label: string; lat: number; lng: number };
+
+const RouteMapPicker = dynamic(() => import("./components/RouteMapPicker"), { ssr: false });
+
+const POIS: Poi[] = [
+  { label: "Jemaa el-Fna", lat: 31.6258, lng: -7.9892 },
+  { label: "Gueliz", lat: 31.6346, lng: -8.0104 },
+  { label: "Hivernage", lat: 31.6229, lng: -8.0017 },
+  { label: "Marrakech Airport (RAK)", lat: 31.6069, lng: -8.0363 },
+  { label: "Marrakech Train Station", lat: 31.6295, lng: -8.0182 },
+  { label: "Medina", lat: 31.6314, lng: -7.9896 },
+  { label: "Majorelle Garden", lat: 31.6416, lng: -8.0059 },
+  { label: "Palmeraie", lat: 31.6658, lng: -7.9372 },
+  { label: "Menara Mall", lat: 31.6147, lng: -8.0163 },
+  { label: "Bab Doukkala", lat: 31.6362, lng: -8.0012 },
+];
 
 const I18N: Record<Lang, Record<string, string>> = {
   en: {
     title: "FairPrice Marrakech",
     subtitle: "Check taxi price before you ride",
     route: "Route",
+    mapPick: "Map route (tap map)",
+    pickup: "Pickup",
+    dropoff: "Dropoff",
+    pickPickup: "Pick pickup on map",
+    pickDropoff: "Pick dropoff on map",
     time: "Time",
     auto: "Auto (local time)",
     day: "Day",
@@ -45,6 +67,11 @@ const I18N: Record<Lang, Record<string, string>> = {
     title: "FairPrice Marrakech",
     subtitle: "Vérifiez le prix du taxi avant de partir",
     route: "Trajet",
+    mapPick: "Trajet via carte (touchez la carte)",
+    pickup: "Départ",
+    dropoff: "Arrivée",
+    pickPickup: "Choisir départ sur carte",
+    pickDropoff: "Choisir arrivée sur carte",
     time: "Heure",
     auto: "Auto (heure locale)",
     day: "Jour",
@@ -67,6 +94,11 @@ const I18N: Record<Lang, Record<string, string>> = {
     title: "FairPrice مراكش",
     subtitle: "تحقق من سعر الطاكسي قبل الركوب",
     route: "المسار",
+    mapPick: "اختيار المسار من الخريطة",
+    pickup: "نقطة الانطلاق",
+    dropoff: "نقطة الوصول",
+    pickPickup: "حدد الانطلاق على الخريطة",
+    pickDropoff: "حدد الوصول على الخريطة",
     time: "الوقت",
     auto: "تلقائي (الوقت المحلي)",
     day: "نهار",
@@ -87,6 +119,18 @@ const I18N: Record<Lang, Record<string, string>> = {
   },
 };
 
+function distance(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const dx = a.lat - b.lat;
+  const dy = a.lng - b.lng;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+function nearestPoi(coords: { lat: number; lng: number }) {
+  return POIS.reduce((best, p) =>
+    distance(coords, p) < distance(coords, best) ? p : best
+  );
+}
+
 export default function HomePage() {
   const [routes, setRoutes] = useState<RouteItem[]>([]);
   const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
@@ -96,6 +140,9 @@ export default function HomePage() {
   const [paid, setPaid] = useState("");
   const [feedbackResult, setFeedbackResult] = useState("");
   const [loading, setLoading] = useState(false);
+  const [pickup, setPickup] = useState<Poi | null>(null);
+  const [dropoff, setDropoff] = useState<Poi | null>(null);
+  const [picking, setPicking] = useState<"pickup" | "dropoff">("pickup");
 
   const t = I18N[lang];
 
@@ -113,6 +160,14 @@ export default function HomePage() {
     () => routes.find((r) => r.id === selectedRouteId) || null,
     [routes, selectedRouteId]
   );
+
+  useEffect(() => {
+    if (!pickup || !dropoff) return;
+    const match = routes.find(
+      (r) => r.from_label === pickup.label && r.to_label === dropoff.label
+    );
+    if (match) setSelectedRouteId(match.id);
+  }, [pickup, dropoff, routes]);
 
   async function checkPrice() {
     if (!selectedRoute) return;
@@ -182,6 +237,26 @@ export default function HomePage() {
           </div>
           <p>{t.subtitle}</p>
         </header>
+
+        <div className="fp-card">
+          <label>{t.mapPick}</label>
+          <div className="fp-map-toggle-row">
+            <button className={picking === "pickup" ? "fp-chip fp-chip-on" : "fp-chip"} onClick={() => setPicking("pickup")}>{t.pickPickup}</button>
+            <button className={picking === "dropoff" ? "fp-chip fp-chip-on" : "fp-chip"} onClick={() => setPicking("dropoff")}>{t.pickDropoff}</button>
+          </div>
+
+          <RouteMapPicker
+            pois={POIS}
+            pickup={pickup}
+            dropoff={dropoff}
+            picking={picking}
+            onPickPickup={(coords) => setPickup(nearestPoi(coords))}
+            onPickDropoff={(coords) => setDropoff(nearestPoi(coords))}
+          />
+
+          <p className="fp-small">{t.pickup}: {pickup?.label || "-"}</p>
+          <p className="fp-small">{t.dropoff}: {dropoff?.label || "-"}</p>
+        </div>
 
         <div className="fp-card">
           <label>{t.route}</label>

@@ -1,3 +1,5 @@
+@import "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -16,6 +18,9 @@ body {
 .fp-card label { font-size: 12px; color: #a9b6e5; display: block; margin-bottom: 6px; }
 .fp-card select, .fp-card input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #30427b; background: #0d1530; color: #eaf0ff; }
 .fp-card button { width: 100%; padding: 13px; border: 0; border-radius: 12px; background: #51d0ff; color: #082032; font-weight: 700; margin-top: 10px; }
+.fp-map-toggle-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.fp-chip { margin-top: 0 !important; padding: 9px 10px !important; font-size: 12px; background: #223262 !important; color: #dce7ff !important; }
+.fp-chip-on { background: #51d0ff !important; color: #082032 !important; }
 .fp-sub { font-size: 12px; color: #9eabd8; }
 .fp-fare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .fp-pill { background: #0d1530; border: 1px solid #30427b; border-radius: 10px; padding: 10px; text-align: center; }
